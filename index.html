@@ -9,9 +9,9 @@
 <style>
 *{box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
 body{margin:0;color:#fef3c7;background:#022c22 url('bg.jpeg') center/cover fixed no-repeat;min-height:100vh;padding-bottom:110px}
-body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,#022c2266,#022c22cc);z-index:-1}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,#022c2222,#022c2288);z-index:-1}
 header{max-width:980px;margin:auto;padding:20px 16px 4px;text-align:center;position:relative}
-.logo{width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;box-shadow:0 0 0 6px #d4af3733,0 18px 40px #000c}
+.logo{width:min(680px,94vw);height:auto;display:block;margin:auto;border-radius:24px;border:2px solid #d4af37;box-shadow:0 18px 44px #000c}
 #status{position:absolute;right:16px;top:24px;background:#00000066;border:1px solid #d4af37aa;color:#fde68a;padding:7px 12px;border-radius:999px;font-size:12px;font-family:system-ui}
 main{max-width:980px;margin:auto;padding:12px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#00000077;border:1px solid #d4af3788;padding:6px;border-radius:999px;backdrop-filter:blur(12px)}
