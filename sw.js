@@ -1,6 +1,17 @@
 // Berkas ini memungkinkan aplikasi tetap dapat digunakan tanpa koneksi internet.
-const NAMA_CACHE = 'sistem-kasir-adibah-v2';
-const DAFTAR_BERKAS = ['./', './index.html', './manifest.json'];
+const NAMA_CACHE = 'sistem-kasir-adibah-v3';
+const DAFTAR_BERKAS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './logo.jpeg',
+  './original.jpg',
+  './cokelat-lumer.jpeg',
+  './tiramisu.jpeg',
+  './matcha.jpeg',
+  './taro.jpeg',
+  './mix.jpeg'
+];
 
 self.addEventListener('install', peristiwa => {
   peristiwa.waitUntil(
