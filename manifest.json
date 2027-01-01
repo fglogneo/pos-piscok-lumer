@@ -1,0 +1,11 @@
+{
+  "name": "Sistem Kasir Piscok Lumer Adibah",
+  "short_name": "Kasir Adibah",
+  "description": "Aplikasi kasir Piscok Lumer Adibah yang dapat digunakan secara daring maupun luring.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#14532d",
+  "theme_color": "#14532d",
+  "icons": []
+}
