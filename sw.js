@@ -1,9 +1,10 @@
 // Berkas ini memungkinkan aplikasi tetap dapat digunakan tanpa koneksi internet.
-const NAMA_CACHE = 'sistem-kasir-adibah-v3';
+const NAMA_CACHE = 'sistem-kasir-adibah-v4';
 const DAFTAR_BERKAS = [
   './',
   './index.html',
   './manifest.json',
+  './bg.jpeg',
   './logo.jpeg',
   './original.jpg',
   './cokelat-lumer.jpeg',
