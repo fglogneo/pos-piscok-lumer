@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistem Kasir Piscok Lumer Adibah</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14532d">
+<style>
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;color:#14532d;background:linear-gradient(180deg,#14532d,#16a34a 45%,#bbf7d0);min-height:100vh}
+header{color:#fff;padding:16px;display:flex;justify-content:space-between}
+main{padding:12px;max-width:900px;margin:auto}h2{color:#fff;margin:16px 0 8px;text-shadow:0 1px 3px #0006}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tabs button{background:#ffffff55;color:#fff;font-weight:700}.tabs button.on{background:#fffbeb;color:#14532d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{border:0;border-radius:14px;padding:14px;background:#fffbeb;color:#14532d;box-shadow:0 2px 8px #0003;font-size:15px;cursor:pointer}
+button:active{transform:scale(.97)}button:disabled{opacity:.45}
+small{color:#78716c}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fffbeb;padding:12px;border-radius:12px;margin:8px 0}
+.qty button{padding:6px 12px}.primary{background:#f59e0b;color:#fff;font-weight:800;width:100%;font-size:18px;padding:18px}
+input,select{width:100%;padding:13px;border:0;border-radius:12px;margin:6px 0;font-size:16px;background:#fffbeb;color:#14532d}
+.total{font-size:26px;font-weight:800;text-align:right;margin:12px 0;color:#fff;text-shadow:0 1px 3px #0006}
+.kurang{color:#fecaca}.page{display:none}.page.on{display:block}.row{display:grid;grid-template-columns:1fr 90px 90px;gap:6px;align-items:center}
+</style>
+</head>
+<body>
+<header><b>🍫 Sistem Kasir Piscok Lumer Adibah</b><span id="status"></span></header>
+<main>
+<div class="tabs">
+<button id="t-kasir" class="on" onclick="tab('kasir')">Kasir</button>
+<button id="t-laba" onclick="tab('laba')">Laba</button>
+<button id="t-laporan" onclick="tab('laporan')">Laporan</button>
+<button id="t-atur" onclick="tab('atur')">Pengaturan</button>
+</div>
+
+<section id="p-kasir" class="page on">
+<h2>Daftar Menu</h2><div class="grid" id="menu"></div>
+<h2>Topping untuk Item Terakhir</h2><div class="grid" id="topping"></div>
+<h2>Keranjang Belanja</h2><div id="cart"></div>
+<div class="total" id="total">Total: Rp0</div>
+<label style="color:#fff;font-weight:700">Metode Pembayaran</label>
+<select id="metode" onchange="render()"><option>Tunai</option><option>QRIS</option><option>Transfer Bank</option></select>
+<div id="tunaiBox">
+<div class="grid">
+<button onclick="uangCepat(2000)">+ Rp2.000</button><button onclick="uangCepat(5000)">+ Rp5.000</button>
+<button onclick="uangCepat(10000)">+ Rp10.000</button><button onclick="uangCepat(20000)">+ Rp20.000</button>
+<button onclick="uangCepat(50000)">+ Rp50.000</button><button onclick="uangCepat(100000)">+ Rp100.000</button>
+<button onclick="uangPas()">Uang Pas</button><button onclick="setBayar(0)">Atur Ulang</button>
+</div>
+<input id="bayar" type="number" inputmode="numeric" placeholder="Masukkan nominal pembayaran pelanggan" oninput="render()">
+<div class="total" id="kembali">Kembalian: Rp0</div>
+</div>
+<button class="primary" id="btnBayar" onclick="checkout()">PROSES PEMBAYARAN</button>
+</section>
+
+<section id="p-laba" class="page"><h2>Ringkasan Laba Hari Ini</h2><div id="laba"></div></section>
+
+<section id="p-laporan" class="page">
+<h2>Laporan Penjualan</h2>
+<button onclick="exportCSV()">Ekspor Laporan CSV</button>
+<button onclick="backup()">Cadangkan Data</button>
+<label style="color:#fff;font-weight:700">Pulihkan Data Cadangan</label>
+<input type="file" accept=".json" onchange="restore(event)">
+<div id="laporan"></div>
+</section>
+
+<section id="p-atur" class="page">
+<h2>Pengaturan Harga Jual dan Modal</h2>
+<div class="item"><b>Nama Produk</b><b>Harga Jual</b><b>Modal</b></div>
+<div id="atur"></div>
+<button class="primary" onclick="simpanAtur()">SIMPAN PENGATURAN</button>
+</section>
+</main>
+
+<script>
+const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+let db=JSON.parse(localStorage.getItem('posAdibahV2')||'null')||{
+ menu:[
+  {nama:'Original Cokelat',ket:'Cokelat di dalam, tanpa glaze',harga:12000,modal:0},
+  {nama:'Cokelat Lumer',ket:'Cokelat di dalam dengan glaze cokelat',harga:15000,modal:0},
+  {nama:'Tiramisu',ket:'Cokelat di dalam dengan glaze tiramisu',harga:17000,modal:0},
+  {nama:'Matcha',ket:'Cokelat di dalam dengan glaze matcha',harga:17000,modal:0},
+  {nama:'Taro',ket:'Cokelat di dalam dengan glaze taro',harga:17000,modal:0},
+  {nama:'Campuran',ket:'Cokelat di dalam dengan glaze campuran',harga:18000,modal:0}],
+ topping:['Keju','Oreo','Meises','Milo','Choco Chip'].map(nama=>({nama,harga:2000,modal:0})),
+ transaksi:[]
+};
+let cart=[];
+const $=id=>document.getElementById(id);
+const save=()=>localStorage.setItem('posAdibahV2',JSON.stringify(db));
+const totalCart=()=>cart.reduce((a,i)=>a+i.harga*i.qty,0);
+const modalCart=()=>cart.reduce((a,i)=>a+i.modal*i.qty,0);
+
+function tab(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+ $('p-'+n).classList.add('on');$('t-'+n).classList.add('on');render();
+}
+function render(){
+ $('menu').innerHTML=db.menu.map((m,i)=>`<button onclick="addMenu(${i})"><b>${m.nama}</b><br><small>${m.ket}</small><br><b>${rp(m.harga)}</b></button>`).join('');
+ $('topping').innerHTML=db.topping.map((t,i)=>`<button onclick="addTopping(${i})">+ ${t.nama}<br>${rp(t.harga)}</button>`).join('');
+ $('cart').innerHTML=cart.length?cart.map((i,x)=>`<div class="item"><span>${i.nama}<br><small>${rp(i.harga)} per kotak</small></span><span class="qty"><button onclick="qty(${x},-1)">−</button> <b>${i.qty}</b> <button onclick="qty(${x},1)">+</button></span><b>${rp(i.harga*i.qty)}</b></div>`).join(''):'<div class="item">Keranjang kosong. Silakan pilih menu terlebih dahulu.</div>';
+ let total=totalCart();$('total').textContent='Total: '+rp(total);
+ let tunai=$('metode').value==='Tunai';$('tunaiBox').style.display=tunai?'block':'none';
+ let bayar=tunai?(+$('bayar').value||0):total;
+ $('kembali').innerHTML=bayar<total?`<span class="kurang">Kekurangan pembayaran: ${rp(total-bayar)}</span>`:'Kembalian: '+rp(bayar-total);
+ $('btnBayar').disabled=!cart.length||bayar<total;
+ let hari=new Date().toDateString(),trx=db.transaksi.filter(t=>new Date(t.waktu).toDateString()===hari);
+ let omset=trx.reduce((a,t)=>a+t.total,0),modal=trx.reduce((a,t)=>a+t.modal,0);
+ $('laba').innerHTML=`<div class="item"><span>Jumlah Transaksi</span><b>${trx.length}</b></div><div class="item"><span>Total Penjualan</span><b>${rp(omset)}</b></div><div class="item"><span>Total Modal</span><b>${rp(modal)}</b></div><div class="item"><span>Laba Bersih</span><b>${rp(omset-modal)}</b></div>`;
+ $('laporan').innerHTML=trx.slice().reverse().map(t=>`<div class="item"><span>${new Date(t.waktu).toLocaleTimeString('id-ID')} • ${t.metode}<br><small>${t.items.map(i=>i.qty+' × '+i.nama).join(', ')}</small></span><b>${rp(t.total)}</b></div>`).join('')||'<div class="item">Belum terdapat transaksi pada hari ini.</div>';
+ $('atur').innerHTML=[...db.menu,...db.topping].map((x,i)=>`<div class="item row"><span>${x.nama}</span><input id="h${i}" type="number" value="${x.harga}"><input id="m${i}" type="number" value="${x.modal}"></div>`).join('');
+ $('status').textContent=navigator.onLine?'Terhubung':'Tidak Terhubung';
+}
+function addMenu(i){let m=db.menu[i];cart.push({nama:m.nama,harga:m.harga,modal:m.modal,qty:1});render()}
+function addTopping(i){
+ if(!cart.length)return alert('Silakan pilih menu terlebih dahulu.');
+ let t=db.topping[i],last=cart[cart.length-1];
+ last.nama+=' + '+t.nama;last.harga+=t.harga;last.modal+=t.modal;render();
+}
+function qty(x,d){cart[x].qty+=d;if(cart[x].qty<1)cart.splice(x,1);render()}
+function setBayar(n){$('bayar').value=n||'';render()}
+function uangCepat(n){setBayar((+$('bayar').value||0)+n)}
+function uangPas(){setBayar(totalCart())}
+function checkout(){
+ let total=totalCart(),bayar=$('metode').value==='Tunai'?(+$('bayar').value||0):total;
+ db.transaksi.push({waktu:new Date().toISOString(),items:cart,total,modal:modalCart(),bayar,kembalian:bayar-total,metode:$('metode').value});
+ cart=[];$('bayar').value='';save();render();alert('Transaksi berhasil disimpan.');
+}
+function simpanAtur(){
+ [...db.menu,...db.topping].forEach((x,i)=>{x.harga=+$('h'+i).value||0;x.modal=+$('m'+i).value||0});
+ save();render();alert('Pengaturan berhasil disimpan.');
+}
+function download(nama,isi,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([isi],{type}));a.download=nama;a.click()}
+function exportCSV(){
+ let csv='Waktu,Produk,Total Penjualan,Total Modal,Laba Bersih,Nominal Pembayaran,Kembalian,Metode Pembayaran\n'+db.transaksi.map(t=>[t.waktu,'"'+t.items.map(i=>i.qty+' x '+i.nama).join(' | ')+'"',t.total,t.modal,t.total-t.modal,t.bayar,t.kembalian,t.metode].join(',')).join('\n');
+ download('laporan-penjualan-piscok-lumer-adibah.csv',csv,'text/csv');
+}
+function backup(){download('cadangan-data-pos-piscok-lumer-adibah.json',JSON.stringify(db),'application/json')}
+async function restore(e){db=JSON.parse(await e.target.files[0].text());save();render();alert('Data cadangan berhasil dipulihkan.')}
+addEventListener('online',render);addEventListener('offline',render);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+render();
+</script>
+</body>
+</html>
