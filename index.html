@@ -5,25 +5,48 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sistem Kasir Piscok Lumer Adibah</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#052e16">
 <style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;color:#14532d;background:linear-gradient(180deg,#14532d,#16a34a 45%,#bbf7d0);min-height:100vh}
-header{color:#fff;padding:16px;display:flex;justify-content:space-between}
-main{padding:12px;max-width:900px;margin:auto}h2{color:#fff;margin:16px 0 8px;text-shadow:0 1px 3px #0006}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tabs button{background:#ffffff55;color:#fff;font-weight:700}.tabs button.on{background:#fffbeb;color:#14532d}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-button{border:0;border-radius:14px;padding:14px;background:#fffbeb;color:#14532d;box-shadow:0 2px 8px #0003;font-size:15px;cursor:pointer}
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;color:#fef3c7;background:radial-gradient(900px 500px at 50% -10%,#166534,transparent),linear-gradient(180deg,#052e16,#064e2b 45%,#022c22);min-height:100vh;padding-bottom:110px}
+header{max-width:980px;margin:auto;padding:22px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #f59e0b;box-shadow:0 8px 24px #0008;background:#14532d}
+.brand h1{margin:0;font-size:21px;letter-spacing:1.5px;color:#fbbf24}
+.brand p{margin:2px 0 0;color:#d1fae5;font-size:13px}
+#status{background:#ffffff1f;border:1px solid #f59e0b66;padding:7px 12px;border-radius:999px;font-size:12px}
+main{max-width:980px;margin:auto;padding:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#00000055;border:1px solid #f59e0b55;padding:6px;border-radius:20px;backdrop-filter:blur(10px)}
+.tabs button{background:transparent;color:#fef3c7;font-weight:700;box-shadow:none}
+.tabs button.on{background:linear-gradient(180deg,#fbbf24,#d97706);color:#451a03}
+h2{color:#fde68a;margin:22px 2px 12px;font-size:19px;letter-spacing:.4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+button{border:0;border-radius:16px;padding:14px;background:#fffbeb;color:#14532d;box-shadow:0 6px 18px #0005;font-size:15px;cursor:pointer}
 button:active{transform:scale(.97)}button:disabled{opacity:.45}
-small{color:#78716c}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fffbeb;padding:12px;border-radius:12px;margin:8px 0}
-.qty button{padding:6px 12px}.primary{background:#f59e0b;color:#fff;font-weight:800;width:100%;font-size:18px;padding:18px}
-input,select{width:100%;padding:13px;border:0;border-radius:12px;margin:6px 0;font-size:16px;background:#fffbeb;color:#14532d}
-.total{font-size:26px;font-weight:800;text-align:right;margin:12px 0;color:#fff;text-shadow:0 1px 3px #0006}
-.kurang{color:#fecaca}.page{display:none}.page.on{display:block}.row{display:grid;grid-template-columns:1fr 90px 90px;gap:6px;align-items:center}
+.menu-card{padding:0;overflow:hidden;text-align:left;background:linear-gradient(180deg,#fffbeb,#fef3c7);border:1px solid #f59e0b88;border-radius:22px}
+.menu-card img{width:100%;height:150px;object-fit:cover;display:block;background:#14532d}
+.menu-body{padding:13px}
+.menu-body b{font-size:16px;color:#451a03}
+.menu-body small{color:#78716c;display:block;margin:4px 0 11px;line-height:1.4;min-height:38px}
+.harga{display:inline-block;background:linear-gradient(180deg,#fbbf24,#d97706);color:#451a03;font-weight:900;padding:6px 13px;border-radius:999px}
+.chip{border-radius:999px;padding:12px 8px;font-weight:800;background:#ffffff1c;color:#fef3c7;border:1px solid #f59e0b77;box-shadow:none}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fffbeb;color:#14532d;padding:13px;border-radius:16px;margin:8px 0}
+.qty button{padding:6px 12px}
+.primary{background:linear-gradient(180deg,#fcd34d,#d97706);color:#451a03;font-weight:900;width:100%;font-size:18px;padding:18px;border-radius:18px}
+input,select{width:100%;padding:14px;border:1px solid #f59e0b66;border-radius:14px;margin:6px 0;font-size:16px;background:#fffbeb;color:#14532d}
+.total{font-size:27px;font-weight:900;text-align:right;margin:14px 0;color:#fde68a}
+.kurang{color:#fecaca}.page{display:none}.page.on{display:block}
+.row{display:grid;grid-template-columns:1fr 90px 90px;gap:6px;align-items:center}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;max-width:956px;margin:auto;background:#052e16ee;border:1px solid #f59e0b;border-radius:22px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(12px);box-shadow:0 16px 40px #000a;z-index:5}
+.sticky b{font-size:20px;color:#fde68a}.sticky small{color:#d1fae5;display:block}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.menu-card img{height:118px}.brand h1{font-size:17px}}
 </style>
 </head>
 <body>
-<header><b>🍫 Sistem Kasir Piscok Lumer Adibah</b><span id="status"></span></header>
+<header>
+<div class="brand"><img class="logo" src="logo.jpeg" alt="Logo Piscok Lumer Adibah"><div><h1>PISCOK LUMER ADIBAH</h1><p>Sistem Kasir Premium</p></div></div>
+<span id="status"></span>
+</header>
 <main>
 <div class="tabs">
 <button id="t-kasir" class="on" onclick="tab('kasir')">Kasir</button>
@@ -37,7 +60,7 @@ input,select{width:100%;padding:13px;border:0;border-radius:12px;margin:6px 0;fo
 <h2>Topping untuk Item Terakhir</h2><div class="grid" id="topping"></div>
 <h2>Keranjang Belanja</h2><div id="cart"></div>
 <div class="total" id="total">Total: Rp0</div>
-<label style="color:#fff;font-weight:700">Metode Pembayaran</label>
+<label style="font-weight:700">Metode Pembayaran</label>
 <select id="metode" onchange="render()"><option>Tunai</option><option>QRIS</option><option>Transfer Bank</option></select>
 <div id="tunaiBox">
 <div class="grid">
@@ -58,7 +81,7 @@ input,select{width:100%;padding:13px;border:0;border-radius:12px;margin:6px 0;fo
 <h2>Laporan Penjualan</h2>
 <button onclick="exportCSV()">Ekspor Laporan CSV</button>
 <button onclick="backup()">Cadangkan Data</button>
-<label style="color:#fff;font-weight:700">Pulihkan Data Cadangan</label>
+<label style="font-weight:700;display:block;margin-top:12px">Pulihkan Data Cadangan</label>
 <input type="file" accept=".json" onchange="restore(event)">
 <div id="laporan"></div>
 </section>
@@ -71,8 +94,11 @@ input,select{width:100%;padding:13px;border:0;border-radius:12px;margin:6px 0;fo
 </section>
 </main>
 
+<div class="sticky" id="sticky"><div><small id="stickyInfo">Keranjang kosong</small><b id="stickyTotal">Rp0</b></div><button class="primary" style="width:auto;padding:14px 22px" onclick="document.getElementById('btnBayar').scrollIntoView({behavior:'smooth'})">Bayar Sekarang</button></div>
+
 <script>
 const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const gambar=['original.jpg','cokelat-lumer.jpeg','tiramisu.jpeg','matcha.jpeg','taro.jpeg','mix.jpeg'];
 let db=JSON.parse(localStorage.getItem('posAdibahV2')||'null')||{
  menu:[
   {nama:'Original Cokelat',ket:'Cokelat di dalam, tanpa glaze',harga:12000,modal:0},
@@ -89,17 +115,20 @@ const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem('posAdibahV2',JSON.stringify(db));
 const totalCart=()=>cart.reduce((a,i)=>a+i.harga*i.qty,0);
 const modalCart=()=>cart.reduce((a,i)=>a+i.modal*i.qty,0);
-
 function tab(n){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
- $('p-'+n).classList.add('on');$('t-'+n).classList.add('on');render();
+ $('p-'+n).classList.add('on');$('t-'+n).classList.add('on');
+ $('sticky').style.display=n==='kasir'?'flex':'none';render();
 }
 function render(){
- $('menu').innerHTML=db.menu.map((m,i)=>`<button onclick="addMenu(${i})"><b>${m.nama}</b><br><small>${m.ket}</small><br><b>${rp(m.harga)}</b></button>`).join('');
- $('topping').innerHTML=db.topping.map((t,i)=>`<button onclick="addTopping(${i})">+ ${t.nama}<br>${rp(t.harga)}</button>`).join('');
+ $('menu').innerHTML=db.menu.map((m,i)=>`<button class="menu-card" onclick="addMenu(${i})"><img src="${gambar[i]}" alt="${m.nama}"><div class="menu-body"><b>${m.nama}</b><small>${m.ket}</small><span class="harga">${rp(m.harga)}</span></div></button>`).join('');
+ $('topping').innerHTML=db.topping.map((t,i)=>`<button class="chip" onclick="addTopping(${i})">+ ${t.nama} • ${rp(t.harga)}</button>`).join('');
  $('cart').innerHTML=cart.length?cart.map((i,x)=>`<div class="item"><span>${i.nama}<br><small>${rp(i.harga)} per kotak</small></span><span class="qty"><button onclick="qty(${x},-1)">−</button> <b>${i.qty}</b> <button onclick="qty(${x},1)">+</button></span><b>${rp(i.harga*i.qty)}</b></div>`).join(''):'<div class="item">Keranjang kosong. Silakan pilih menu terlebih dahulu.</div>';
- let total=totalCart();$('total').textContent='Total: '+rp(total);
+ let total=totalCart(),jumlah=cart.reduce((a,i)=>a+i.qty,0);
+ $('total').textContent='Total: '+rp(total);
+ $('stickyTotal').textContent=rp(total);
+ $('stickyInfo').textContent=jumlah?jumlah+' kotak di keranjang':'Keranjang kosong';
  let tunai=$('metode').value==='Tunai';$('tunaiBox').style.display=tunai?'block':'none';
  let bayar=tunai?(+$('bayar').value||0):total;
  $('kembali').innerHTML=bayar<total?`<span class="kurang">Kekurangan pembayaran: ${rp(total-bayar)}</span>`:'Kembalian: '+rp(bayar-total);
