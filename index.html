@@ -35,6 +35,7 @@ button:active{transform:scale(.97)}button:disabled{opacity:.45}
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#022c22d9;color:#fef3c7;border:1px solid #d4af3766;padding:13px;border-radius:16px;margin:8px 0;backdrop-filter:blur(8px);font-family:system-ui}
 .qty button{padding:6px 12px}
 .primary{background:linear-gradient(180deg,#f6d365,#b8860b);color:#2b1d00;font-weight:900;width:100%;font-size:18px;padding:18px;border-radius:999px}
+.bahaya{background:linear-gradient(180deg,#ef4444,#991b1b);color:#fff;font-weight:900;width:100%;font-size:16px;padding:16px;border-radius:999px;margin-top:26px;border:1px solid #fca5a5}
 input,select{width:100%;padding:14px;border:1px solid #d4af37aa;border-radius:14px;margin:6px 0;font-size:16px;background:#022c22e6;color:#fef3c7;font-family:system-ui}
 .total{font-size:27px;font-weight:900;text-align:right;margin:14px 0;color:#f6d365;text-shadow:0 2px 12px #000}
 .kurang{color:#fecaca}.page{display:none}.page.on{display:block}
@@ -87,6 +88,7 @@ label{font-family:system-ui}
 <label style="font-weight:700;display:block;margin-top:12px">Pulihkan Data Cadangan</label>
 <input type="file" accept=".json" onchange="restore(event)">
 <div id="laporan"></div>
+<button class="bahaya" onclick="resetTransaksi()">RESET DATA TRANSAKSI</button>
 </section>
 
 <section id="p-atur" class="page">
@@ -102,15 +104,15 @@ label{font-family:system-ui}
 <script>
 const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 const gambar=['original.jpg','cokelat-lumer.jpeg','tiramisu.jpeg','matcha.jpeg','taro.jpeg','mix.jpeg'];
-const badge=['*','🔥 Lumer!','★ Best Seller','','','★ Favorit'];
+const badge=['','🔥 Lumer!','★ Best Seller','','','★ Favorit'];
 let db=JSON.parse(localStorage.getItem('posAdibahV2')||'null')||{
  menu:[
-  {nama:'Original Cokelat',ket:'Cokelat di dalam, tanpa glaze',harga:12000,modal:0},
-  {nama:'Cokelat Lumer',ket:'Cokelat di dalam dengan glaze cokelat',harga:15000,modal:0},
-  {nama:'Tiramisu',ket:'Cokelat di dalam dengan glaze tiramisu',harga:17000,modal:0},
-  {nama:'Matcha',ket:'Cokelat di dalam dengan glaze matcha',harga:17000,modal:0},
-  {nama:'Taro',ket:'Cokelat di dalam dengan glaze taro',harga:17000,modal:0},
-  {nama:'Campuran',ket:'Cokelat di dalam dengan glaze campuran',harga:18000,modal:0}],
+  {nama:'Original Cokelat',ket:'Cokelat di dalam, tanpa glaze',harga:10000,modal:0},
+  {nama:'Cokelat Lumer',ket:'Cokelat di dalam dengan glaze cokelat',harga:13000,modal:0},
+  {nama:'Tiramisu',ket:'Cokelat di dalam dengan glaze tiramisu',harga:13000,modal:0},
+  {nama:'Matcha',ket:'Cokelat di dalam dengan glaze matcha',harga:13000,modal:0},
+  {nama:'Taro',ket:'Cokelat di dalam dengan glaze taro',harga:13000,modal:0},
+  {nama:'Campuran',ket:'Cokelat di dalam dengan glaze campuran',harga:15000,modal:0}],
  topping:['Keju','Oreo','Meises','Milo','Choco Chip'].map(nama=>({nama,harga:2000,modal:0})),
  transaksi:[]
 };
@@ -162,6 +164,12 @@ function checkout(){
 function simpanAtur(){
  [...db.menu,...db.topping].forEach((x,i)=>{x.harga=+$('h'+i).value||0;x.modal=+$('m'+i).value||0});
  save();render();alert('Pengaturan berhasil disimpan.');
+}
+function resetTransaksi(){
+ if(!db.transaksi.length)return alert('Data transaksi sudah kosong.');
+ if(!confirm('Seluruh riwayat transaksi akan dihapus permanen. Harga dan modal tetap aman. Lanjutkan?'))return;
+ if(!confirm('Yakin? Data yang sudah dihapus tidak dapat dikembalikan kecuali dari cadangan.'))return;
+ db.transaksi=[];save();render();alert('Data transaksi berhasil dikosongkan.');
 }
 function download(nama,isi,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([isi],{type}));a.download=nama;a.click()}
 function exportCSV(){
